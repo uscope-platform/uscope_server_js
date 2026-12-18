@@ -218,6 +218,10 @@ export class hw_interface {
         return await this.send_command(commands.core.hil_disassemble, spec);
     }
 
+    public async hil_program_info(spec:object){
+        return await this.send_command(commands.core.hil_program_info, spec);
+    }
+
     public async select_output(out:select_hil_output){
         return await this.send_command(commands.core.hil_select_out, out);
     }

@@ -66,6 +66,10 @@ export class OperationsBackend {
         return this.hw_if.hil_disassemble(hil);
     }
 
+    public async hil_program_info(hil:emulator_model): Promise<any>{
+        return this.hw_if.hil_program_info(hil);
+    }
+
     public async hil_deploy(hil:emulator_model): Promise<any>{
         return this.hw_if.deploy_hil(hil);
     }

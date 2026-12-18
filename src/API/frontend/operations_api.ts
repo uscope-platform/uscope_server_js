@@ -137,6 +137,12 @@ export class operations_router {
             ctx.status = 200;
         });
 
+        this.router.post(endpoints_map.operations.endpoints.hil_program_info, async (ctx:Koa.Context) => {
+            let status = <emulator_model>ctx.request.body;
+            ctx.response.body = await this.ops_backend.hil_program_info(status);
+            ctx.status = 200;
+        });
+
         this.router.get(endpoints_map.operations.endpoints.sampling_frequency, async (ctx:Koa.Context) => {
             ctx.response.body = await this.ops_backend.get_sampling_frequency();
             ctx.status = 200;

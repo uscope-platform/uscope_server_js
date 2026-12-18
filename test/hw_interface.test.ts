@@ -403,6 +403,91 @@ describe('Hardware interface test', () => {
     });
 
 
+    test('program info hil', async () => {
+        let hil = {
+            version:2,
+            cores: [
+                {
+                    id: "test",
+                    order: 1,
+                    inputs: [],
+                    outputs: [
+                        {
+                            name: "out",
+                            metadata:{
+                                type: "float",
+                                width:32,
+                                signed:true,
+                                common_io:false
+                            },
+                            is_vector: false,
+                            vector_size: 1,
+                        }
+                    ],
+                    memory_init: [
+                        {
+                            name: "mem",
+                            metadata:{
+                                type: "float",
+                                width:32,
+                                signed:true,
+                                common_io:false
+                            },
+                            is_vector: false,
+                            vector_size: 1,
+                            is_output: true,
+                            is_input: false,
+                            value: 14
+                        },
+                        {
+                            name: "mem_2",
+                            metadata:{
+                                type: "integer",
+                                width:16,
+                                signed:true,
+                                common_io: false
+                            },
+                            is_vector: false,
+                            vector_size: 1,
+                            is_output: true,
+                            is_input: false,
+                            value: 12
+                        }
+                    ],
+                    channels: 1,
+                    options: {
+                        comparators: "reducing",
+                        efi_implementation: "none"
+                    },
+                    program: {
+                        content: "int main(){\n  float mem;\n  float mem_2;\n  float out = mem + mem_2;\n}",
+                        headers: []
+                    },
+                    sampling_frequency: 1,
+                    deployment: {
+                        has_reciprocal: false,
+                        control_address: 18316525568,
+                        rom_address: 17179869184
+                    }
+                }
+            ],
+            interconnect: [],
+            emulation_time: 2,
+            deployment_mode: false
+        }
+
+
+        let resp = await hw.hil_program_info(hil);
+        // the add and the six nops that drain the pipeline, the stop and the fixed overhead of the core
+        expect(resp).toStrictEqual({
+            "test": {
+                "fixed_portion": 5,
+                "per_channel_portion": 7
+            }
+        });
+    });
+
+
     test('emulate hil ', async () => {
         let hil = {
             version:2,
